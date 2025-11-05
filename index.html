@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اپلیکیشن حسابان - مدیریت هوشمند دنگ و مخارج گروهی</title>
+    
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="assets/css/all.min.css" rel="stylesheet">
+
+    <style>
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2'),
+                url('assets/fonts/Vazirmatn-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        
+        :root {
+            --primary-color: #4e54c8;
+            --secondary-color: #8f94fb;
+            --accent-color: #ff6b6b;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.8;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #E2DC6F, #F4A261);
+            color: #2c2c2c;
+            padding: 5rem 0;
+            border-radius: 0 0 30px 30px;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 1rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .feature-card {
+            transition: transform 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .video-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .faq-item {
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .faq-question {
+            background-color: white;
+            padding: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            border: none;
+            text-align: right;
+            width: 100%;
+        }
+        
+        .faq-question:after {
+            content: '\f107';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-question.collapsed:after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 5rem 0;
+            border-radius: 30px;
+        }
+        
+        .btn-download {
+            background-color: white;
+            color: var(--primary-color);
+            font-weight: 700;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .form-control, .btn, .dropdown-menu {
+            text-align: right;
+        }
+        
+        .list-group {
+            padding-right: 0;
+        }
+
+        .m-text-justify {
+            text-align: justify;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 3rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand" href="/app-overview">
+                <i class="fas fa-rocket me-2"></i>اپلیکیشن حسابان
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#overview">اپلیکیشن چگونه کار می‌کند؟</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">ویژگی‌های کلیدی</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#video">نمایش ویدیویی</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">سوالات متداول</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary px-4" href="#download">دانلود اپلیکیشن</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-4 fw-bold mb-4">ساده‌ترین راه برای تسویه حساب گروهی</h1>
+                    <p class="lead mb-4 m-text-justify">
+                        دیگر نگران حساب و کتاب‌های پیچیده در سفر، دورهمی یا خوابگاه نباشید. «حسابان» با یک الگوریتم هوشمند، پیچیده‌ترین مخارج گروهی را به چند پرداخت ساده تبدیل می‌کند و به شما نشان می‌دهد چه کسی، چه مبلغی و به چه کسی باید پرداخت کند تا همه حساب‌ها صاف شوند.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#download" class="btn btn-light btn-lg px-4 py-2 fw-bold">دانلود رایگان</a>
+                        <a href="#video" class="btn btn-outline-light btn-lg px-4 py-2">تماشای ویدیو</a>
+                    </div>
+                    <div class="d-flex gap-3 mt-2">
+                        <a href="https://t.me/coding_comma/" class="btn btn-primary btn-lg px-4 py-2 fw-bold">کانال تلگرام</a>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-4 mt-md-0">
+                    <img src="assets/img/shares.png" alt="اپلیکیشن حسابان" class="img-fluid rounded-3 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="overview" class="py-5 bg-light">
+        <div class="container py-5">
+            <h2 class="section-title">اپلیکیشن «حسابان» چگونه کار می‌کند؟</h2>
+            <div class="row align-items-center mb-5 pb-4">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="assets/img/restaurant.png" alt="معرفی اپلیکیشن" class="img-fluid rounded-3 shadow">
+                </div>
+                <div class="col-lg-6">
+                    <h3 class="mb-4">۱. تعریف «دوره» برای تفکیک حساب‌ها</h3>
+                    <p class="m-text-justify">
+                        قطعاً شما در رویدادهای مختلفی مثل سفر، دورهمی خانوادگی یا مخارج خوابگاه با گروه‌های متفاوتی در ارتباط بوده‌اید. برای جلوگیری از تداخل حساب‌ها، در «حسابان» می‌توانید برای هر رویداد یک <strong>«دوره»</strong> مجزا بسازید. این قابلیت به شما اجازه می‌دهد حساب‌های مربوط به هر گروه و هر بازه زمانی را به صورت کاملاً تفکیک شده مدیریت کنید. حتی می‌توانید در اواسط یک دوره، فرد جدیدی را به گروه اضافه کنید و پس از اتمام محاسبات، وضعیت آن را به «بسته شده» تغییر دهید.
+                    </p>
+                </div>
+            </div>
+            <div class="row align-items-center mb-5 pb-4 flex-lg-row-reverse">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="assets/img/shopping-cart.png" alt="ثبت خریدها" class="img-fluid rounded-3 shadow">
+                </div>
+                <div class="col-lg-6">
+                    <h3 class="mb-4">۲. ثبت «خریدها» با جزئیات کامل</h3>
+                    <p class="m-text-justify">
+                        در هر دوره، خریدهای انجام شده توسط افراد را با جزئیات کامل (عنوان، خریدار، مبلغ، تاریخ، عکس فاکتور و...) ثبت کنید. مهم‌ترین بخش، تقسیم هزینه بین <strong>«افراد سهیم»</strong> است که به دو روش <strong>مساوی</strong> و <strong>دستی</strong> (با مبلغ دلخواه) انجام می‌شود. نکته هوشمندانه اینجاست که با تغییر مبلغ کل یک خرید، سهم افراد نیز به صورت <strong>خودکار به‌روزرسانی</strong> می‌شود تا محاسبات همیشه دقیق باقی بماند.
+                    </p>
+                </div>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="assets/img/charts.jpg" alt="جزئیات و تسویه حساب" class="img-fluid rounded-3 shadow">
+                </div>
+                <div class="col-lg-6">
+                    <h3 class="mb-4">۳. مشاهده «جزئیات» و تسویه حساب هوشمند</h3>
+                    <p class="m-text-justify">
+                        اینجا جادوی «حسابان» اتفاق می‌افتد! بخش <strong>«جزئیات»</strong> قلب تپنده اپلیکیشن است. هر تغییری که در خریدها اعمال کنید (مثل ویرایش مبلغ، حذف یا افزودن سهم یک فرد)، این بخش فوراً و به صورت <strong>خودکار محاسبات را به‌روزرسانی می‌کند</strong> و نتیجه نهایی را نمایش می‌دهد. الگوریتم پیشرفته ما تمام بدهی‌ها و طلب‌ها را تحلیل کرده و با حذف تراکنش‌های غیرضروری، <strong>کمترین تعداد پرداخت ممکن</strong> برای تسویه حساب کامل را به شما پیشنهاد می‌دهد. شما می‌توانید جزئیات را هم به صورت خام (قبل از ساده‌سازی) و هم به صورت بهینه شده (بعد از ساده‌سازی) مشاهده کنید.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-5">
+        <div class="container py-5">
+            <h2 class="section-title">ویژگی‌های کلیدی</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card card h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h4 class="card-title">محاسبات سریع و دقیق</h4>
+                            <p class="card-text">
+                                تمام محاسبات پیچیده در کسری از ثانیه و با دقت ۱۰۰٪ انجام می‌شود تا در زمان شما صرفه‌جویی شود.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card card h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-sync"></i>
+                            </div>
+                            <h4 class="card-title">همگام‌سازی و به‌روزرسانی لحظه‌ای</h4>
+                            <p class="card-text">
+                                هر تغییری در خریدها، بلافاصله در بخش جزئیات و گزارش نهایی اعمال می‌شود و همیشه اطلاعات به‌روز را در اختیار دارید.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card card h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <h4 class="card-title">گزارش کامل PDF</h4>
+                            <p class="card-text">
+                                از تمام جزئیات دوره، شامل ریز خریدها، سهم افراد، نمودارها و جزئیات قبل و بعد از ساده‌سازی، خروجی PDF تهیه کرده و با دیگران به اشتراک بگذارید.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="video" class="py-5 bg-light">
+        <div class="container py-5">
+            <h2 class="section-title">نمایش ویدیویی اپلیکیشن</h2>
+            <p class="text-center mb-5 mx-auto" style="max-width: 700px;">
+                برای آشنایی کامل با محیط و قابلیت‌های اپلیکیشن، ویدیوی آموزشی زیر را مشاهده کنید.
+            </p>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="video-container">
+                        <style>.h_iframe-aparat_embed_frame{position:relative;}.h_iframe-aparat_embed_frame .ratio{display:block;width:100%;height:auto;}.h_iframe-aparat_embed_frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;}</style>
+                        <div class="h_iframe-aparat_embed_frame">
+                            <span style="display: block;padding-top: 57%"></span>
+                            <iframe src="https://www.aparat.com/video/video/embed/videohash/ryl8l3l/vt/frame?titleShow=true"  allowFullScreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-5">
+        <div class="container py-5">
+            <h2 class="section-title">سوالات متداول</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="faq-item">
+                        <button class="faq-question" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+                            چگونه می‌توانم اپلیکیشن را نصب کنم؟
+                        </button>
+                        <div id="faq1" class="collapse show">
+                            <div class="faq-answer">
+                                <p>
+                                    شما می‌توانید اپلیکیشن را به صورت مستقیم از کافه بازار دانلود و نصب کنید.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            آیا نسخه iOS اپلیکیشن در دسترس است؟
+                        </button>
+                        <div id="faq2" class="collapse">
+                            <div class="faq-answer">
+                                <p>
+                                    در حال حاضر اپلیکیشن فقط برای سیستم عامل اندروید منتشر شده است و نسخه iOS در دسترس نیست.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            آیا اپلیکیشن رایگان است؟
+                        </button>
+                        <div id="faq3" class="collapse">
+                            <div class="faq-answer">
+                                <p>
+                                    بله، برای شروع یک اشتراک رایگان ١۵ روزه در اختیار شما قرار می‌گیرد. پس از پایان این دوره، در صورت رضایت می‌توانید با هزینه‌ای بسیار مناسب، اشتراک تهیه کرده و به استفاده از اپلیکیشن ادامه دهید.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" class="cta-section">
+        <div class="container text-center py-5">
+            <h2 class="display-5 fw-bold mb-4">همین حالا به حساب و کتاب خود نظم دهید</h2>
+            <p class="lead mb-5">به جمع کاربران «حسابان» بپیوندید و مدیریت مخارج گروهی را به تجربه‌ای ساده و لذت‌بخش تبدیل کنید.</p>
+            <a href="https://cafebazaar.ir/app/ir.hadifardi.tasviehesab" class="btn btn-download">
+                <i class="fas fa-download me-2"></i>دانلود از بازار
+            </a>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5">
+        <div class="container py-5">
+            <h2 class="section-title">ارتباط با ما</h2>
+            <p class="text-center mb-5 mx-auto" style="max-width: 700px;">
+                برای ارسال نظرات، پیشنهادات و یا گزارش مشکلات می‌توانید از طریق ایمیل زیر با ما در ارتباط باشید.
+            </p>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4 p-md-5">
+                            <h4 class="mb-4">اطلاعات تماس</h4>
+                            <ul class="list-unstyled">
+                                <li class="mb-3">
+                                    <i class="fas fa-envelope me-3 text-primary"></i>
+                                    hadi.fardi.eng@gmail.com
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h5 class="mb-4">درباره اپلیکیشن «حسابان»</h5>
+                    <p class="m-text-justify">
+                        «حسابان» ابزاری هوشمند برای مدیریت و تسویه حساب هزینه‌های گروهی است. این اپلیکیشن با ساده‌سازی محاسبات پیچیده، به شما کمک می‌کند تا به شکلی عادلانه، سریع و بدون استرس، دنگ و مخارج خود را با دوستان، خانواده و همکاران مدیریت کنید.
+                    </p>
+                </div>
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h5 class="mb-4">لینک‌های مفید</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">صفحه اصلی</a></li>
+                        <li class="mb-2"><a href="#features" class="text-white text-decoration-none">ویژگی‌ها</a></li>
+                        <li class="mb-2"><a href="#faq" class="text-white text-decoration-none">سوالات متداول</a></li>
+                        <li class="mb-2"><a href="#download" class="text-white text-decoration-none">دانلود</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p class="mb-0">تمامی حقوق برای اپلیکیشن حسابان محفوظ است. © ۱۴۰۴</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
